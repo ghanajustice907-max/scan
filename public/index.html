@@ -2,100 +2,187 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Document</title>
+    <title>Document Viewer</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <meta name="description" content="View the document online">
 
-body {
-    font-family: Arial, sans-serif;
-    background: #e5e7eb;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-/* Header */
-header {
-    height: 60px;
-    background: #ffffff;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            background: #525659;
+        }
 
-.logo {
-    font-weight: bold;
-    font-size: 18px;
-    color: #172554;
-}
+        /* Loading screen */
 
-.download {
-    background: #2563eb;
-    color: white;
-    padding: 10px 18px;
-    border-radius: 5px;
-    text-decoration: none;
-    font-size: 13px;
-}
+        #loading {
+            position: fixed;
+            inset: 0;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            z-index: 10;
+        }
 
-/* PDF area */
-.viewer {
-    width: 100%;
-    height: calc(100vh - 60px);
-    background: #525659;
-}
+        .loader {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e5e7eb;
+            border-top: 4px solid #2563eb;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
 
-iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-    display: block;
-}
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
 
-@media(max-width:600px) {
-    header {
-        padding: 0 12px;
-    }
+        #loading p {
+            color: #333333;
+            font-size: 14px;
+        }
 
-    .logo {
-        font-size: 15px;
-    }
+        /* PDF Viewer */
 
-    .download {
-        padding: 9px 12px;
-        font-size: 12px;
-    }
-}
-</style>
+        #pdfViewer {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+            background: #525659;
+        }
+
+        /* Error message */
+
+        #error {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #ffffff;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 25px;
+        }
+
+        #error h2 {
+            color: #dc2626;
+            margin-bottom: 10px;
+        }
+
+        #error p {
+            color: #555555;
+            line-height: 1.6;
+        }
+
+        #error a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">Document Viewer</div>
+    <!-- Loading Screen -->
 
-    <a class="download"
-       href="san.pdf"
-       download="san.pdf">
-       Download PDF
-    </a>
-</header>
+    <div id="loading">
+        <div class="loader"></div>
+        <p>Opening document...</p>
+    </div>
 
-<main class="viewer">
+    <!-- PDF Viewer -->
 
     <iframe
+        id="pdfViewer"
         src="san.pdf#toolbar=1&navpanes=0&view=Fit"
         title="PDF Document">
     </iframe>
 
-</main>
+    <!-- Error Screen -->
+
+    <div id="error">
+        <div>
+            <h2>Document Unavailable</h2>
+
+            <p>
+                The PDF document could not be found.
+                Please check that san.pdf is uploaded
+                correctly.
+            </p>
+
+            <a href="san.pdf" target="_blank">
+                Open PDF
+            </a>
+        </div>
+    </div>
+
+    <script>
+
+        const pdfFile = "san.pdf";
+
+        const viewer = document.getElementById("pdfViewer");
+
+        const loading = document.getElementById("loading");
+
+        const error = document.getElementById("error");
+
+        let pdfLoaded = false;
+
+        // Check that the PDF exists
+
+        fetch(pdfFile, { method: "HEAD" })
+
+            .then(response => {
+
+                if (!response.ok) {
+                    throw new Error("PDF not found");
+                }
+
+            })
+
+            .catch(() => {
+
+                loading.style.display = "none";
+
+                viewer.style.display = "none";
+
+                error.style.display = "flex";
+
+            });
+
+        // Hide loading screen when viewer loads
+
+        viewer.addEventListener("load", function () {
+
+            pdfLoaded = true;
+
+            loading.style.display = "none";
+
+        });
+
+    </script>
 
 </body>
 </html>
