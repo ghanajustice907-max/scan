@@ -7,8 +7,6 @@
 
     <title>Document Viewer</title>
 
-    <meta name="description" content="View the document online">
-
     <style>
         * {
             margin: 0;
@@ -20,16 +18,14 @@
             width: 100%;
             height: 100%;
             overflow: hidden;
-            font-family: Arial, sans-serif;
             background: #525659;
+            font-family: Arial, sans-serif;
         }
-
-        /* Loading screen */
 
         #loading {
             position: fixed;
             inset: 0;
-            background: #ffffff;
+            background: white;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -53,28 +49,18 @@
             }
         }
 
-        #loading p {
-            color: #333333;
-            font-size: 14px;
-        }
-
-        /* PDF Viewer */
-
         #pdfViewer {
             width: 100%;
             height: 100%;
             border: none;
             display: block;
-            background: #525659;
         }
-
-        /* Error message */
 
         #error {
             display: none;
             position: fixed;
             inset: 0;
-            background: #ffffff;
+            background: white;
             align-items: center;
             justify-content: center;
             text-align: center;
@@ -83,11 +69,11 @@
 
         #error h2 {
             color: #dc2626;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         #error p {
-            color: #555555;
+            color: #555;
             line-height: 1.6;
         }
 
@@ -105,83 +91,58 @@
 
 <body>
 
-    <!-- Loading Screen -->
-
     <div id="loading">
         <div class="loader"></div>
         <p>Opening document...</p>
     </div>
 
-    <!-- PDF Viewer -->
-
     <iframe
         id="pdfViewer"
-        src="san.pdf#toolbar=1&navpanes=0&view=Fit"
         title="PDF Document">
     </iframe>
-
-    <!-- Error Screen -->
 
     <div id="error">
         <div>
             <h2>Document Unavailable</h2>
-
             <p>
-                The PDF document could not be found.
-                Please check that san.pdf is uploaded
-                correctly.
+                The PDF could not be found.
+                Please check that the file is uploaded correctly.
             </p>
-
-            <a href="san.pdf" target="_blank">
+            <a id="openPdf" href="#" target="_blank">
                 Open PDF
             </a>
         </div>
     </div>
 
     <script>
-
-        const pdfFile = "G0KpK7_dba577ebaf995349 (2).pdf";
+        const pdfFile = "G0KpK7_dba577ebaf995349%20(2).pdf";
 
         const viewer = document.getElementById("pdfViewer");
-
         const loading = document.getElementById("loading");
-
         const error = document.getElementById("error");
+        const openPdf = document.getElementById("openPdf");
 
-        let pdfLoaded = false;
+        const pdfUrl = new URL(pdfFile, window.location.href).href;
 
-        // Check that the PDF exists
+        openPdf.href = pdfUrl;
 
-        fetch(pdfFile, { method: "HEAD" })
+        viewer.src = pdfUrl + "#toolbar=1&navpanes=0&view=Fit";
 
+        fetch(pdfUrl, { method: "HEAD" })
             .then(response => {
-
                 if (!response.ok) {
                     throw new Error("PDF not found");
                 }
-
             })
-
             .catch(() => {
-
                 loading.style.display = "none";
-
                 viewer.style.display = "none";
-
                 error.style.display = "flex";
-
             });
 
-        // Hide loading screen when viewer loads
-
         viewer.addEventListener("load", function () {
-
-            pdfLoaded = true;
-
             loading.style.display = "none";
-
         });
-
     </script>
 
 </body>
