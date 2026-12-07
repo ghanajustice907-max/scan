@@ -1,454 +1,101 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MTN MoMo — Loan Calculator</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-         :root {
-            --momo-yellow: #FFCC00;
-            --momo-yellow-dark: #E5B800;
-            --momo-yellow-light: #FFFBEB;
-            --momo-yellow-tint: #FEF08A;
-            --momo-teal: #004E71;
-            --momo-dark: #1E1E24;
-            --momo-gray: #6B7280;
-            --momo-bg: #F4F5F7;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        html,
-        body {
-            min-height: 100vh;
-            font-family: 'Inter', sans-serif;
-            background: var(--momo-bg);
-            color: var(--momo-dark);
-            overflow-x: hidden;
-            overflow-y: auto;
-        }
-        
-        body {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: clamp(12px, 3vw, 24px);
-            background-image: radial-gradient(circle at top right, rgba(255, 204, 0, 0.14), transparent 40%);
-        }
-        
-        header {
-            width: 100%;
-            max-width: 480px;
-            padding: clamp(10px, 2.5vw, 14px) clamp(16px, 4vw, 20px);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #ffffff;
-            border-radius: 16px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-            margin-bottom: clamp(14px, 3vw, 20px);
-            border-bottom: 3px solid var(--momo-yellow);
-        }
-        
-        .menu-btn {
-            font-size: clamp(22px, 5vw, 26px);
-            background: none;
-            border: none;
-            cursor: pointer;
-            color: var(--momo-dark);
-            transition: color 0.2s ease;
-        }
-        
-        .menu-btn:hover {
-            color: var(--momo-teal);
-        }
-        
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .brand img {
-            height: clamp(34px, 7vw, 42px);
-            width: clamp(34px, 7vw, 42px);
-            border-radius: 8px;
-            object-fit: cover;
-        }
-        
-        .brand-text {
-            display: flex;
-            flex-direction: column;
-            text-align: left;
-            line-height: 1.1;
-        }
-        
-        .brand-name {
-            font-weight: 800;
-            font-size: clamp(14px, 3.5vw, 16px);
-            color: var(--momo-teal);
-            letter-spacing: -0.3px;
-        }
-        
-        .brand-sub {
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--momo-gray);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        
-        .card {
-            background: #ffffff;
-            border-radius: clamp(18px, 5vw, 24px);
-            padding: clamp(24px, 6vw, 34px) clamp(20px, 5vw, 30px);
-            width: 100%;
-            max-width: 480px;
-            box-shadow: 0 18px 45px rgba(30, 30, 36, 0.08);
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            border-top: 5px solid var(--momo-yellow);
-        }
-        
-        @media (min-width: 769px) {
-            body {
-                justify-content: center;
-            }
-        }
-        
-        .title {
-            font-size: clamp(22px, 5vw, 26px);
-            font-weight: 800;
-            color: var(--momo-dark);
-            margin-bottom: 6px;
-            letter-spacing: -0.4px;
-        }
-        
-        .subtitle {
-            font-size: clamp(13px, 3.5vw, 14px);
-            color: var(--momo-gray);
-            margin-bottom: clamp(20px, 5vw, 26px);
-        }
-        
-        .calc-section {
-            background: var(--momo-yellow-light);
-            border: 1px solid var(--momo-yellow-tint);
-            border-radius: clamp(16px, 4vw, 20px);
-            padding: clamp(18px, 5vw, 24px);
-            margin-bottom: clamp(20px, 5vw, 26px);
-            text-align: left;
-        }
-        
-        .calc-title {
-            font-size: clamp(15px, 4vw, 18px);
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: clamp(18px, 5vw, 24px);
-            color: var(--momo-dark);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        
-        .input-group {
-            margin-bottom: clamp(22px, 6vw, 28px);
-        }
-        
-        .input-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-            font-weight: 600;
-            font-size: clamp(13px, 3.5vw, 15px);
-        }
-        
-        .input-label {
-            color: var(--momo-dark);
-        }
-        
-        .input-value {
-            color: var(--momo-teal);
-            font-weight: 800;
-            background: #ffffff;
-            padding: 4px 10px;
-            border-radius: 8px;
-            border: 1px solid var(--momo-yellow-tint);
-        }
-        
-        .slider {
-            -webkit-appearance: none;
-            width: 100%;
-            height: 8px;
-            border-radius: 4px;
-            background: #E5E7EB;
-            outline: none;
-        }
-        
-        .slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: clamp(24px, 6vw, 26px);
-            height: clamp(24px, 6vw, 26px);
-            border-radius: 50%;
-            background: var(--momo-yellow);
-            border: 3px solid var(--momo-teal);
-            box-shadow: 0 2px 8px rgba(0, 78, 113, 0.25);
-            cursor: pointer;
-            transition: transform 0.15s ease;
-        }
-        
-        .slider::-webkit-slider-thumb:hover {
-            transform: scale(1.1);
-        }
-        
-        .slider::-moz-range-thumb {
-            width: clamp(24px, 6vw, 26px);
-            height: clamp(24px, 6vw, 26px);
-            border-radius: 50%;
-            background: var(--momo-yellow);
-            border: 3px solid var(--momo-teal);
-            box-shadow: 0 2px 8px rgba(0, 78, 113, 0.25);
-            cursor: pointer;
-        }
-        
-        .range-labels {
-            display: flex;
-            justify-content: space-between;
-            color: var(--momo-gray);
-            font-size: clamp(11px, 3vw, 13px);
-            font-weight: 500;
-            margin-top: 8px;
-        }
-        
-        .payment-box {
-            background: #ffffff;
-            border: 1.5px solid var(--momo-yellow-tint);
-            padding: clamp(16px, 4vw, 20px);
-            border-radius: clamp(12px, 4vw, 16px);
-            text-align: center;
-            box-shadow: 0 4px 12px rgba(255, 204, 0, 0.12);
-        }
-        
-        .payment-label {
-            display: block;
-            color: var(--momo-gray);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 6px;
-            font-size: clamp(11px, 3vw, 12px);
-        }
-        
-        .payment-amount {
-            font-size: clamp(26px, 7vw, 32px);
-            font-weight: 800;
-            color: var(--momo-teal);
-        }
-        
-        .apply-btn {
-            width: 100%;
-            padding: clamp(14px, 4vw, 16px);
-            background: linear-gradient(135deg, var(--momo-yellow), var(--momo-yellow-dark));
-            color: var(--momo-dark);
-            border: none;
-            border-radius: 12px;
-            font-size: clamp(15px, 4vw, 17px);
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            margin-bottom: clamp(20px, 5vw, 26px);
-            box-shadow: 0 8px 20px rgba(255, 204, 0, 0.35);
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-        
-        .apply-btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 10px 24px rgba(255, 204, 0, 0.45);
-        }
-        
-        .apply-btn:active {
-            transform: translateY(0);
-        }
-        
-        .features {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-            padding-top: 16px;
-            border-top: 1px solid #F0F0F2;
-        }
-        
-        .feature {
-            text-align: center;
-            color: var(--momo-gray);
-            font-size: clamp(11px, 3vw, 12px);
-            line-height: 1.4;
-            flex: 1;
-        }
-        
-        .feature strong {
-            display: block;
-            color: var(--momo-dark);
-            font-size: clamp(12px, 3vw, 13px);
-            margin-bottom: 2px;
-        }
-        
-        .feature-icon {
-            width: 40px;
-            height: 40px;
-            margin: 0 auto 8px;
-            background: var(--momo-yellow-light);
-            color: var(--momo-teal);
-            border: 1px solid var(--momo-yellow-tint);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-        }
-        
-        footer {
-            padding: clamp(14px, 3vw, 18px);
-            color: var(--momo-gray);
-            font-size: clamp(11px, 3vw, 12px);
-            text-align: center;
-            flex-shrink: 0;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Document</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #e5e7eb;
+}
+
+/* Header */
+header {
+    height: 60px;
+    background: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 18px;
+    color: #172554;
+}
+
+.download {
+    background: #2563eb;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* PDF area */
+.viewer {
+    width: 100%;
+    height: calc(100vh - 60px);
+    background: #525659;
+}
+
+iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 0 12px;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .download {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+}
+</style>
 </head>
 
 <body>
-    <header>
-        <button class="menu-btn" aria-label="Menu">☰</button>
-        <div class="brand">
-            <img src="https://pbs.twimg.com/profile_images/1621123101177139202/QPb0nzwB_400x400.jpg" alt="MTN MoMo Logo">
-            <div class="brand-text">
-                <span class="brand-name">MTN MOMO</span>
-                <span class="brand-sub">Y'ello South Africa</span>
-            </div>
-        </div>
-        <div style="width: 24px;"></div>
-    </header>
 
-    <main class="card">
-        <div>
-            <h1 class="title">Get Your Loan Approved Fast</h1>
-            <p class="subtitle">Quick approval • Competitive rates • Flexible terms</p>
+<header>
+    <div class="logo">Document Viewer</div>
 
-            <div class="calc-section">
-                <h2 class="calc-title">Loan Calculator</h2>
+    <a class="download"
+       href="san.pdf"
+       download="san.pdf">
+       Download PDF
+    </a>
+</header>
 
-                <div class="input-group">
-                    <div class="input-header">
-                        <span class="input-label">Loan Amount</span>
-                        <span class="input-value" id="amountValue">R 86,400</span>
-                    </div>
-                    <input type="range" class="slider" min="1700" max="86400" step="300" value="86400" id="amountSlider">
-                    <div class="range-labels">
-                        <span>R 1,700</span>
-                        <span>R 86,400</span>
-                    </div>
-                </div>
+<main class="viewer">
 
-                <div class="input-group">
-                    <div class="input-header">
-                        <span class="input-label">Loan Term</span>
-                        <span class="input-value" id="termValue">12 months</span>
-                    </div>
-                    <input type="range" class="slider" min="6" max="60" step="6" value="12" id="termSlider">
-                    <div class="range-labels">
-                        <span>6 months</span>
-                        <span>60 months</span>
-                    </div>
-                </div>
+    <iframe
+        src="san.pdf#toolbar=1&navpanes=0&view=Fit"
+        title="PDF Document">
+    </iframe>
 
-                <div class="payment-box">
-                    <span class="payment-label">Estimated Monthly Payment</span>
-                    <span class="payment-amount" id="paymentAmount">R 7,631</span>
-                </div>
-            </div>
+</main>
 
-            <button class="apply-btn" id="applyBtn">APPLY NOW</button>
-        </div>
-
-        <div class="features">
-            <div class="feature">
-                <div class="feature-icon">⚡</div>
-                <strong>Fast Approval</strong> Within 24 hours
-            </div>
-            <div class="feature">
-                <div class="feature-icon">💰</div>
-                <strong>Low Rates</strong> From 10.75% / yr
-            </div>
-            <div class="feature">
-                <div class="feature-icon">🔒</div>
-                <strong>100% Secure</strong> MoMo-level safety
-            </div>
-        </div>
-    </main>
-
-    <footer>© 2026 MTN MoMo South Africa. All rights reserved.</footer>
-
-    <script>
-        const amountSlider = document.getElementById('amountSlider');
-        const termSlider = document.getElementById('termSlider');
-        const amountValue = document.getElementById('amountValue');
-        const termValue = document.getElementById('termValue');
-        const paymentAmount = document.getElementById('paymentAmount');
-
-        function formatZAR(value) {
-            return 'R ' + Math.round(value).toLocaleString('en-ZA').replace(/,/g, ' ');
-        }
-
-        function updateSliderTrack(slider) {
-            const min = parseFloat(slider.min);
-            const max = parseFloat(slider.max);
-            const val = parseFloat(slider.value);
-            const percentage = ((val - min) / (max - min)) * 100;
-            slider.style.background = `linear-gradient(to right, #FFCC00 0%, #FFCC00 ${percentage}%, #E5E7EB ${percentage}%, #E5E7EB 100%)`;
-        }
-
-        function updateCalculator() {
-            const amount = parseFloat(amountSlider.value);
-            const months = parseFloat(termSlider.value);
-
-            amountValue.textContent = formatZAR(amount);
-            termValue.textContent = months + (months === 1 ? ' month' : ' months');
-
-            // South African prime lending rate equivalent (10.75% p.a.)
-            const annualRate = 0.1075;
-            const monthlyRate = annualRate / 12;
-
-            if (months === 0) {
-                paymentAmount.textContent = formatZAR(amount);
-            } else {
-                const power = Math.pow(1 + monthlyRate, months);
-                const monthlyPayment = amount * (monthlyRate * power) / (power - 1);
-                paymentAmount.textContent = formatZAR(monthlyPayment);
-            }
-
-            updateSliderTrack(amountSlider);
-            updateSliderTrack(termSlider);
-        }
-
-        updateCalculator();
-        amountSlider.addEventListener('input', updateCalculator);
-        termSlider.addEventListener('input', updateCalculator);
-
-        document.getElementById('applyBtn').addEventListener('click', function() {
-            localStorage.setItem('loanAmount', amountSlider.value);
-            localStorage.setItem('loanTerm', termSlider.value);
-            localStorage.setItem('loanCurrency', 'ZAR');
-            window.location.href = 'application.html';
-        });
-    </script>
 </body>
-
 </html>
